@@ -56,7 +56,7 @@ box は連想配列です。どの box にも次のキーがあります。
 | clap | `width_N`, `width_D`, `height_N`, `height_D`, `horizOff_N`, `horizOff_D`, `vertOff_N`, `vertOff_D` |
 | irot | `angle` |
 | auxC | `auxType`, `auxSubType` |
-| hvcC | `profileSpace`, `tierFlag`, `profileIdc`, `profileCompatibilityFlags`, `constraintIndicatorFlags`, `levelIdc`, `chromaFormat`, `bitDepthLumaMinus8`, `bitDepthChromaMinus8`, `lengthSizeMinusOne` など、`nalArrays` (`array_completeness`, `NALUnitType`, `nalus` (`nalUnitLength`, `nalUnit`)) |
+| hvcC | `profileSpace`, `tierFlag`, `profileIdc`, `profileCompatibilityFlags`, `constraintIndicatorFlags`, `levelIdc`, `chromaFormat`, `bitDepthLumaMinus8`, `bitDepthChromaMinus8`, `lengthSizeMinusOne` など、`nalArrays` (`array_completeness`, `reserved` (0 でないときだけ), `NALUnitType`, `nalus` (`nalUnitLength`, `nalUnit`)) |
 | av1C | `marker`, `version`, `seq_profile`, `seq_level_idx_0`, `seq_tier_0`, `high_bitdepth`, `twelve_bit`, `monochrome`, `chroma_subsampling_x`, `chroma_subsampling_y`, `chroma_sample_position`, `initial_presentation_delay_present`, `initial_presentation_delay_minus_one`, `configOBUs` |
 | mvhd / tkhd | 時刻、`timeScale` や `trackId`、`duration`、`matrix` など (表示用。build では元のバイト列を写す) |
 | dref / url | `entryCount`, `boxList` / `location` |
@@ -149,14 +149,14 @@ box の配列のキーやプロパティの名前を変えると、これらが�
 
 | キー | 使うメソッド | 内容 |
 |---|---|---|
-| `restrict` | parse | hvcC の予約ビットの食い違いと、box の長さと中身の食い違いを、警告でなく例外にする |
+| `restrict` | parse | hvcC の予約ビットの食い違いと、box の長さと中身の食い違いを、警告でなく例外にする。hvcC の NAL の配列の予約ビットが 0 でないときも例外にする (`restrict` が無ければ、警告を出さずに値を `reserved` に残し、build でそのまま書く) |
 | `debug` | parse, build | box ごとに `DEBUG: ...` を標準エラーに出す |
 | `typeonly` | dump | type (と version, flags) だけを、字下げして出す |
 | `hexdump` | dump | box ごとに 16 進ダンプを付ける (子を持つ box は最初の子の手前まで) |
 
 ## エラー
 
-- 例外になるもの: box の長さが 8 未満、64 ビットの長さが 16 未満、データが足りない、mvhd・tkhd の version が 0, 1 以外、dref の entryCount と子の数の食い違い、hdlr の名前に NUL が無い、hvcC の NAL の配列の予約ビットが 0 でない。
+- 例外になるもの: box の長さが 8 未満、64 ビットの長さが 16 未満、データが足りない、mvhd・tkhd の version が 0, 1 以外、dref の entryCount と子の数の食い違い、hdlr の名前に NUL が無い。
   `parseBoxList()` は例外を通す前に `ERROR type:<type>` を標準エラーに出すので、どの box の中で起きたかが分かります。
 - `restrict` が無いときの食い違い (上の「オプション」) は、メッセージを標準エラーに出して続けます。
 - build で、`boxList` を持つ box の type が上の 10 種類以外だと例外になります。iloc と結びつかない mdat では `ERROR mdat no _mdatId` を標準エラーに出し、中身はそのまま書きます。
@@ -173,7 +173,6 @@ box の配列のキーやプロパティの名前を変えると、これらが�
 - `appendICCProfile()` は、すでに colr (prof) がある item にも、もう 1 つ足す。ipma の flags の bit 0 が 0 だと property 番号は 7 ビットで書かれるので、128 番目以降の property を指せない。
 - `getItemBoxesByItemID()`, `getPropBoxesByItemID()`, `getPropBoxesByPropIndex()` の表と、`propTree` / `itemTree` は最初に作ったまま。`removeBoxByType()` や `appendICCProfile()` のあとは古い内容を返すので、書き出したものを parse し直して使う。
 - ipco と ipma がそれぞれ 1 つでないと、`getPropBoxesByItemID()` などは例外になる。
-- hvcC の NAL の配列の予約ビットが 1 のファイルは、`restrict` に関係なく読めない (例外の前に `var_dump()` の出力も出る)。libheif 1.23 の heif-enc が作る HEIC がこれに当たる。
 - hdlr の名前が NUL で終わっていないファイルは、`restrict` に関係なく読めない。
 - build で作り直さない box (mvhd, tkhd, auxC, 知らない box) は、値を書き換えても反映されない。`_offset` の無いこの種類の box を足すと、元のデータの一部が中身として書かれてしまう。
 - a1op, a1lx, clli, mdcv などの property や、minf より下の box は解釈しない (build では元のバイト列を写す)。
