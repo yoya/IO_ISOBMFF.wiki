@@ -130,14 +130,16 @@ build では、iloc を書くときにオフセットの欄の位置を `ilocOff
 ```
 IO_ISOBMFF          box の parse / build / dump / tree、iloc の書き直し
  ├─ IO_HEIF         fromHEVC(), toHEVC(), getHEVCBuildInfo() を足す (IO_HEVC を使う)
- └─ IO_AVIF         何も足さない
+ ├─ IO_AVIF         何も足さない
+ └─ IO_F4V          何も足さない
 ```
 
 - [IO_HEIF](https://github.com/yoya/IO_HEIF/wiki/Design) は、HEVC から box の木を一から組み立てて `boxTree` に入れ、`build()` で書き出します。
   このとき mdat と iloc の item に自分で `_mdatId` と `_offsetRelative` を入れ、上の書き直しの仕組みをそのまま使います。
   `toHEVC()` は `boxTree` と `_isobmffData`、iloc・ipma・ipco・hvcC・auxC の box のキーを直接読みます。
 - [IO_AVIF](https://github.com/yoya/IO_AVIF/wiki/Design) は空のクラスです。av1C などの AVIF の box も、このクラスが扱います。
-- どちらの `sample/` も、ここの `isobmff*.php` のクラス名を替えたものです。
+- [IO_F4V](https://github.com/yoya/IO_F4V/wiki) も空のクラスです。F4V 向けの `sample/f4vdump.php` が入っています。
+- IO_HEIF と IO_AVIF の `sample/` は、ここの `isobmff*.php` のクラス名を替えたものです。
 
 box の配列のキーやプロパティの名前を変えると、これらが壊れます。
 
