@@ -49,6 +49,21 @@ composer を使わないときは、それぞれを clone して include_path �
 | [サンプル一覧](https://github.com/yoya/IO_ISOBMFF/wiki/Samples) | `sample/` のスクリプトの使い方と出力例 |
 | [ISOBMFF 形式](https://github.com/yoya/IO_ISOBMFF/wiki/Format) | ISOBMFF の構造の解説 (入門から実務まで、図付き) |
 
+# 関連ライブラリ
+
+| ライブラリ | 関係 |
+|---|---|
+| [IO_Bit](https://github.com/yoya/IO_Bit/wiki) | バイト・ビット単位で読み書きする土台のライブラリ |
+| [IO_ICC](https://github.com/yoya/IO_ICC/wiki) | colr の ICC プロファイルを読む (依存) |
+| [IO_HEIF](https://github.com/yoya/IO_HEIF/wiki) | IO_ISOBMFF を継承する |
+| [IO_AVIF](https://github.com/yoya/IO_AVIF/wiki) | IO_ISOBMFF を継承する |
+| [IO_F4V](https://github.com/yoya/IO_F4V/wiki) | IO_ISOBMFF を継承する |
+| [IO_HEVC](https://github.com/yoya/IO_HEVC/wiki) | hvcC などに入る HEVC の形式 |
+| [IO_AV1](https://github.com/yoya/IO_AV1/wiki) | av1C などに入る AV1 の形式 |
+| [IO_JPEG2000](https://github.com/yoya/IO_JPEG2000/wiki) | JP2 も同じ形の box (大きさ + 種類) でできている |
+
+ほかの動画の形式: [IO_FLV](https://github.com/yoya/IO_FLV/wiki), [IO_VP6](https://github.com/yoya/IO_VP6/wiki), [IO_Matroska](https://github.com/yoya/IO_Matroska/wiki)。IO_* の全体は [IO_Bit の Wiki](https://github.com/yoya/IO_Bit/wiki) の一覧にあります。
+
 # テスト
 
 ```
