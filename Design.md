@@ -62,7 +62,7 @@ box は連想配列です。どの box にも次のキーがあります。
 | dref / url | `entryCount`, `boxList` / `location` |
 | mdat | `data` (自分で入れたときだけ。無ければ元のバイト列を写す)。iloc と結びつくと `_mdatId` など (下の「iloc と mdat」) |
 
-box の version による欄の幅の違い (iloc v2、iinf v1、infe v3、iref v1、ipma v1 の 32 ビットの ID や個数、mvhd・tkhd v1 の 64 ビットの時刻) に対応しています。
+box の version による欄の幅の違い (iloc v2、iinf v1、infe v3、iref v1、ipma v1、pitm v1 の 32 ビットの ID や個数、mvhd・tkhd v1 の 64 ビットの時刻) に対応しています。
 
 ## parse
 

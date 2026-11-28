@@ -234,8 +234,6 @@ IO_ISOBMFF のキー名は QuickTime の呼び方です。
 |---|---|---|---|
 | 12 | 2 (version 0) / 4 (version 1) | item_ID | `itemID` |
 
-IO_ISOBMFF は version に関係なく 2 バイトで読みます。version 1 の pitm では ID を正しく読めず、長さの食い違いの警告が出ます。
-
 ### iinf / infe (Item Information)
 
 iinf は FullBox で、entry_count (version 0 は 2 バイト、それ以外は 4 バイト。キー `count`) の後に infe が並びます。
@@ -350,7 +348,7 @@ box の version で欄の幅が変わるものがあります。大きな ID や
 | iinf | 1 以上で entry_count が 32 ビット | 対応 |
 | infe | 3 で item_ID が 32 ビット | 対応 |
 | iref | 1 で item ID が 32 ビット | 対応 |
-| pitm | 1 で item_ID が 32 ビット | 対応していない (16 ビットで読む) |
+| pitm | 1 で item_ID が 32 ビット | 対応 |
 | mvhd, tkhd, mdhd | 1 で時刻と長さが 64 ビット | mvhd と tkhd は対応、mdhd は読まない |
 
 ## オフセットの落とし穴
