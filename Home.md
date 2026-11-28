@@ -47,6 +47,7 @@ composer を使わないときは、それぞれを clone して include_path �
 | [利用方](https://github.com/yoya/IO_ISOBMFF/wiki/Usage) | 読む・探す・item のデータを取り出す・編集して書き出すコード例 |
 | [機能](https://github.com/yoya/IO_ISOBMFF/wiki/API) | 公開メソッドとプロパティの一覧 |
 | [サンプル一覧](https://github.com/yoya/IO_ISOBMFF/wiki/Samples) | `sample/` のスクリプトの使い方と出力例 |
+| [ISOBMFF 形式](https://github.com/yoya/IO_ISOBMFF/wiki/Format) | ISOBMFF の構造の解説 (入門から実務まで、図付き) |
 
 # テスト
 

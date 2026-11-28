@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 380" width="780" height="380" font-family="sans-serif" font-size="12">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker></defs>
+  <rect width="780" height="380" fill="#fff"/>
+  <text x="20" y="26" font-size="15" font-weight="bold" fill="#222">ISOBMFF の box の入れ子 (左: 画像 tiny.avif、右: 動画 tiny.mp4)</text>
+  <!-- left: avif -->
+  <g stroke="#333">
+    <rect x="20" y="44" width="350" height="26" fill="#d6f0d0"/>
+    <rect x="20" y="74" width="350" height="226" fill="#cfe3ff"/>
+    <rect x="34" y="100" width="322" height="20" fill="#fff"/>
+    <rect x="34" y="122" width="322" height="20" fill="#fff"/>
+    <rect x="34" y="144" width="322" height="20" fill="#fff"/>
+    <rect x="34" y="166" width="322" height="40" fill="#fff"/>
+    <rect x="48" y="186" width="294" height="16" fill="#eef4ff"/>
+    <rect x="34" y="210" width="322" height="84" fill="#fff6cc"/>
+    <rect x="48" y="230" width="294" height="38" fill="#fffbe6"/>
+    <rect x="48" y="272" width="294" height="18" fill="#fffbe6"/>
+    <rect x="20" y="304" width="350" height="34" fill="#e8e8e8"/>
+  </g>
+  <g fill="#222">
+    <text x="28" y="62">ftyp  ブランド avif</text>
+    <text x="28" y="92" font-weight="bold">meta  item の目録</text>
+    <text x="42" y="115">hdlr  種類 pict</text>
+    <text x="42" y="137">pitm  主の item = 1</text>
+    <text x="42" y="159">iloc  item 1 のデータは 275 から 244 バイト</text>
+    <text x="42" y="181">iinf  item の一覧</text>
+    <text x="56" y="198" font-size="11">infe  item 1: 種類 av01、名前 Color</text>
+    <text x="42" y="225">iprp  item の性質</text>
+    <text x="56" y="245" font-size="11">ipco  性質の列: ispe, pixi, av1C, colr</text>
+    <text x="56" y="262" font-size="11">(HEIF の Format で解説)</text>
+    <text x="56" y="285" font-size="11">ipma  item 1 に性質 1〜4 を結びつける</text>
+    <text x="28" y="320" font-weight="bold">mdat</text>
+    <text x="28" y="334" font-size="11">AV1 で符号化した画像のデータ</text>
+  </g>
+  <path d="M356,155 C420,155 420,320 372,320" fill="none" stroke="#c46a00" stroke-width="1.5" marker-end="url(#a)"/>
+  <!-- right: mp4 -->
+  <g stroke="#333">
+    <rect x="420" y="44" width="340" height="26" fill="#d6f0d0"/>
+    <rect x="420" y="74" width="340" height="26" fill="#e8e8e8"/>
+    <rect x="420" y="104" width="340" height="234" fill="#ffe2b8"/>
+    <rect x="434" y="128" width="312" height="20" fill="#fff"/>
+    <rect x="434" y="152" width="312" height="180" fill="#fff"/>
+    <rect x="448" y="174" width="284" height="18" fill="#fff6e8"/>
+    <rect x="448" y="196" width="284" height="130" fill="#fff6e8"/>
+    <rect x="462" y="216" width="256" height="16" fill="#fff"/>
+    <rect x="462" y="236" width="256" height="84" fill="#fff"/>
+    <rect x="476" y="256" width="228" height="58" fill="#fff6e8"/>
+  </g>
+  <g fill="#222">
+    <text x="428" y="62">ftyp  ブランド isom</text>
+    <text x="428" y="92">mdat  H.264 の映像のデータ</text>
+    <text x="428" y="121" font-weight="bold">moov  track の目録</text>
+    <text x="442" y="143">mvhd  全体の時間 (timescale, duration)</text>
+    <text x="442" y="167">trak  track 1 つ (映像)</text>
+    <text x="456" y="187" font-size="11">tkhd  track の ID、表示の大きさ</text>
+    <text x="456" y="210" font-size="11">mdia</text>
+    <text x="470" y="228" font-size="11">mdhd / hdlr (vide)</text>
+    <text x="470" y="250" font-size="11">minf</text>
+    <text x="484" y="272" font-size="11">stbl  サンプルの表</text>
+    <text x="484" y="290" font-size="11">stsd, stts, stsc, stsz, stco</text>
+    <text x="484" y="306" font-size="11">(F4V の Format で解説)</text>
+  </g>
+  <path d="M704,290 C770,290 770,87 762,87" fill="none" stroke="#c46a00" stroke-width="1.5" marker-end="url(#a)"/>
+  <text x="20" y="362" fill="#c46a00">オレンジの矢印: 目録の中の数値 (iloc、stco) が、ファイルの先頭からの位置で mdat の中を指す</text>
+</svg>
