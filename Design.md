@@ -84,12 +84,14 @@ box の version による欄の幅の違い (iloc v2、iinf v1、infe v3、iref 
 parse の最後に、iloc の各 item と、そのデータがある mdat を結びつけます。
 
 - `construction_method` が 0 で、`data_reference_index` が 0 (同じファイル) の item だけが対象です。
-- base_offset が 0 より大きければ base_offset を、そうでなければ各 extent の extent_offset を見て、それが入っている mdat を探します。
+- item は、base_offset が 0 より大きければ base_offset を、そうでなければ最初の extent の extent_offset を見て、それが入っている mdat を探します。
+- extent は、ファイル上の位置 (base_offset + extent_offset) が入っている mdat を探します。base_offset を使う item でも、extent ごとに別の mdat に結びつきます。
 - 見つかると、mdat に `_mdatId` (乱数) を付け、item や extent に同じ `_mdatId` と、mdat の先頭 (ヘッダを含む) からの相対位置 `_offsetRelative` を入れます。
   mdat には、最後に結びついた item の `_itemID` と `_offsetRelative` も入ります。
 
 build では、iloc を書くときにオフセットの欄の位置を `ilocOffsetFieldList` に、mdat を書くときにその位置を `mdatOffsetList` に覚えます。
 最後に、`_mdatId` が同じ組ごとに「mdat の新しい位置 + `_offsetRelative`」を欄の幅 (1, 2, 4, 8 バイト) で書きます。それ以外の幅は例外になります。
+base_offset を使う item の extent_offset には、そこから新しい base_offset を引いた値を書きます。負になる (mdat の順番を入れ替えた場合など) か欄に収まらなければ、例外になります。
 
 `_mdatId` は乱数なので、ダンプの mdat の行は実行のたびに変わります。
 
@@ -170,10 +172,10 @@ box の配列のキーやプロパティの名前を変えると、これらが�
 
 # 既知の制限
 
-- base_offset を使う item の extent が複数の mdat にまたがると、build で正しく移せない (書き直すのは base_offset だけ)。
-- `removeBoxByType()` が直すのは ipma の property の番号だけ。infe を消しても iloc や iref の item は残る。ipco そのものを消しても ipma は残る。
+- `removeBoxByType()` が直すのは ipma の property の番号だけ。infe を消しても iloc や iref の item は残る (item ごと消すには `removeItemByID()` を使う)。ipco そのものを消しても ipma は残る。
+- `removeItemByID()` は item のデータ (mdat, idat の中身) を残すので、ファイルは小さくならない。扱うのは最上位の meta だけで、grpl があるときや、解釈しない種類の iref の参照があるときは例外になる。
 - `appendICCProfile()` は、すでに colr (prof) がある item にも、もう 1 つ足す。ipma の flags の bit 0 が 0 だと property 番号は 7 ビットで書かれるので、128 番目以降の property を指せない。
-- `getItemBoxesByItemID()`, `getPropBoxesByItemID()`, `getPropBoxesByPropIndex()` の表と、`propTree` / `itemTree` は最初に作ったまま。`removeBoxByType()` や `appendICCProfile()` のあとは古い内容を返すので、書き出したものを parse し直して使う。
+- `getItemBoxesByItemID()`, `getPropBoxesByItemID()`, `getPropBoxesByPropIndex()` の表と、`propTree` / `itemTree` は最初に作ったまま。`removeBoxByType()`, `removeItemByID()`, `appendICCProfile()` のあとは古い内容を返すので、書き出したものを parse し直して使う。
 - ipco と ipma がそれぞれ 1 つでないと、`getPropBoxesByItemID()` などは例外になる。
 - hdlr の名前が NUL で終わっていないファイルは、`restrict` に関係なく読めない。
 - build で作り直さない box (mvhd, tkhd, auxC, 知らない box) は、値を書き換えても反映されない。`_offset` の無いこの種類の box を足すと、元のデータの一部が中身として書かれてしまう。

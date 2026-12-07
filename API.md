@@ -37,6 +37,7 @@
 | メソッド | 内容 |
 |---|---|
 | `removeBoxByType($removeTypeList)` | `$removeTypeList` (type の配列) の box を木全体から消す。ipco の property を消したときは、ipma の結びつきを消し、残りの番号を詰める |
+| `removeItemByID($itemIDs)` | 最上位の meta から `$itemIDs` (item ID の配列) の item を消す。infe、iloc と ipma の項目、その item から出る iref の参照 (thmb, cdsc, dimg, auxl) を消し、データ (mdat, idat) は残す。知らない item ID、主画像 (pitm)、残る item から参照される item (grid のタイルなど)、解釈しない種類の iref の参照、grpl があるときは、何も変えずに例外 |
 | `appendICCProfile($iccpData)` | ipco の最後に colr (`subtype` が `prof`) を足し、ipma の全 item に essential で結びつける |
 | `applyFunctionToBoxTree(&$boxTree, $callback, &$userdata)` | 木の全 box について `$callback($box, $userdata)` を呼ぶ (親から子の順)。参照で受け取れば書き換えられる |
 | `applyFunctionToBoxTree2(&$boxTree, $callback)` | 全 box の組について `$callback($box1, $box2)` を呼ぶ (iloc と mdat の対応づけに使う) |
