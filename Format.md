@@ -323,6 +323,35 @@ moov
 
 mvhd・tkhd・mdhd の時刻は、1904 年 1 月 1 日 0 時 (UTC) からの秒数です。長さは timescale を単位とした数で、`tiny.mp4` の mvhd は timescale 1000、duration 1000 (1 秒) です。
 IO_ISOBMFF は mvhd と tkhd を QuickTime の名前のキー (`timeScale`, `duration`, `preferredRate`, `matrix` など) で読み、mdhd と minf より下は読みません。
+
+### track・fragment・暗号化の情報要素
+
+通常の動画 track では stbl 配下の sample table 群が、サンプルの時刻・サイズ・ファイル位置を結び付けます。これらを組み合わせて初めて各フレームのバイト範囲と再生時刻が分かります。
+
+| box 群 | 情報 | 役割・特別な関係 |
+|---|---|---|
+| stsd | Sample Description | サンプルの codec/configuration とデータ参照を記述。sample description index は stsc / fragment defaults から参照される |
+| stts | Decoding Time to Sample | サンプル数と decode-time 増分の run-length 表。合計 decode duration を復元 |
+| ctts | Composition Time to Sample | decode 時刻と表示時刻の差分。B-frame 等で decode 順と表示順が違う場合に使う |
+| stsc | Sample to Chunk | chunk ごとのサンプル数と sample description index を指定し、stco/co64 の各位置と対応 |
+| stsz / stz2 | Sample Size | 各サンプルの byte size、または共通サイズ。サンプル境界を計算 |
+| stco / co64 | Chunk Offset | mdat 内 chunk のファイル位置。co64 は 64-bit offset |
+| stss | Sync Sample | ランダムアクセスできる sync sample の番号。省略時は全サンプルが sync と扱われる |
+| edts / elst | Edit List | movie timeline と media timeline の対応、空白区間や再生開始位置を指定 |
+| mvex / trex | Fragment defaults | fragmented movie の track ごとの default sample description / duration / size / flags |
+| moof / mfhd / traf | Movie Fragment | fragment sequence と track fragment のまとまり。mdat の音声・映像と組で使う |
+| tfhd / tfdt / trun | Fragment sample data | track/default flags、base decode time、サンプル個数・サイズ・duration・flags・data offset を与える |
+| sinf / frma / schm / schi / tenc | Protection description | 元 codec format、暗号方式 scheme、track の default encryption parameters |
+| senc / saiz / saio | Sample encryption auxiliary data | サンプルごとの IV/subsample encryption 情報と、そのサイズ・位置を記録 |
+| sidx / mfra / tfra | Random access index | segment や fragment の参照時間・位置、track fragment のランダムアクセス位置を示す |
+| udta / meta / ilst | User metadata | QuickTime/MP4 のユーザー情報やタグ形式のメタデータ。サンプル本体とは別 |
+
+典型的な非 fragmented MP4 では、stts/ctts が時間、stsc と stsz がサンプルのまとまりと寸法、stco/co64 が位置を与えます。表の件数が一致しない場合や offset が mdat の範囲外の場合、見かけの box 木が読めても track は再生できません。fragmented MP4 では stbl の全サンプル表を事前に持たず、moof 内の trun と tfdt/tfhd の情報を fragment ごとに読む構成が使われます。
+
+暗号化 box は暗号方式と鍵識別情報を記述しますが、鍵そのものを格納するものではありません。uuid box や登録済み拡張 box もあるため、次の表は主要な box 群であり、全 type の固定一覧ではありません。
+
+IO_ISOBMFF は box 木を読む一方、stbl・moof 内のサンプル表や暗号化補助情報までは解釈しません。したがって上記の関係は形式の説明であり、IO_ISOBMFF 単体で動画サンプル抽出・時刻再構成・復号を行える意味ではありません。
+
 フレームの位置を表すサンプルテーブルは、[F4V 形式](https://github.com/yoya/IO_F4V/wiki/Format) で詳しく説明しています。
 
 # レベル 4: 実務
