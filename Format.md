@@ -348,7 +348,7 @@ IO_ISOBMFF は mvhd と tkhd を QuickTime の名前のキー (`timeScale`, `dur
 
 典型的な非 fragmented MP4 では、stts/ctts が時間、stsc と stsz がサンプルのまとまりと寸法、stco/co64 が位置を与えます。表の件数が一致しない場合や offset が mdat の範囲外の場合、見かけの box 木が読めても track は再生できません。fragmented MP4 では stbl の全サンプル表を事前に持たず、moof 内の trun と tfdt/tfhd の情報を fragment ごとに読む構成が使われます。
 
-暗号化 box は暗号方式と鍵識別情報を記述しますが、鍵そのものを格納するものではありません。uuid box や登録済み拡張 box もあるため、次の表は主要な box 群であり、全 type の固定一覧ではありません。
+暗号化 box は暗号方式と鍵識別情報を記述しますが、鍵そのものを格納するものではありません。uuid box や登録済み拡張 box もあるため、登録済みの type は末尾に挙げた MP4RA の登録簿で引けます。
 
 IO_ISOBMFF は box 木を読む一方、stbl・moof 内のサンプル表や暗号化補助情報までは解釈しません。したがって上記の関係は形式の説明であり、IO_ISOBMFF 単体で動画サンプル抽出・時刻再構成・復号を行える意味ではありません。
 
@@ -382,7 +382,7 @@ box の version で欄の幅が変わるものがあります。大きな ID や
 
 ## オフセットの落とし穴
 
-- iloc の extent_offset や、動画の stco (チャンクの位置) は、ファイルの先頭からの位置です。mdat より前にある box の大きさを変えたり、box の順番を変えたりすると、ずれて読めなくなります。
+- 動画の stco はローカル参照ならファイル先頭基準です。iloc の extent_offset の起点は construction_method と base_offset で決まります。mdat より前にある box の大きさを変えたり、box の順番を変えたりすると、ずれて読めなくなります。
   IO_ISOBMFF の `build()` は、iloc のオフセットだけを書き直します (stco は書き直さない)。
 - meta や moov は mdat の前にも後ろにも置けます。前にあると、ダウンロードしながら表示を始められます (動画の「fast start」)。
 - 1 つの item のデータが、複数の extent や複数の mdat に分かれることがあります。extent を順につなげたものが item のデータです。
@@ -413,6 +413,23 @@ box の version で欄の幅が変わるものがあります。大きな ID や
 box の木はすべて読めます。中身を解釈するのは、ftyp、meta の中の item と property の box、moov・trak・mdia と mvhd・tkhd・hdlr です。
 mdhd、minf より下 (stbl など)、udta、uuid の中身は解釈せず、書き出すときは元のバイト列を写します。
 細かい制限は [[設計|Design]] の「既知の制限」にあります。
+
+## iloc のオフセット 0 はファイル先頭とは限らない
+
+`idat_grid.heic` は同じ `iloc` version 1 に construction_method 0 と 1 を持つ。ローカル参照で method 0 ならファイル先頭、method 1 なら対応する `idat` のデータ部先頭が起点になる。そこへ `base_offset` と `extent_offset` を足し、`extent_length` バイト取り出す。`idat` の box ヘッダを含めると、同じ数値でも別のバイトを拾ってしまう。
+
+たとえば `idat` のデータ部がファイル位置 200、base が 4、extent の相対位置が 0 なら先頭は 204。extent_offset が 0 のときも、基準アドレスまで 0 になるわけではない。
+
+```mermaid
+flowchart TD
+A{"construction_method"} -->|0・ローカル| B["ファイル先頭"]
+A -->|1| C["idat のデータ部先頭"]
+B --> D["base_offset と extent_offset を加算"]
+C --> D
+D --> E["extent_length バイト取り出す"]
+```
+
+[テストデータ生成コード](https://github.com/yoya/IO_ISOBMFF/blob/master/tests/data/make.php) · [テストの期待値](https://github.com/yoya/IO_ISOBMFF/blob/master/tests/run.php)
 
 ## 仕様
 
