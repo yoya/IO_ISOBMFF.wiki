@@ -136,9 +136,15 @@ IO_ISOBMFF          box の parse / build / dump / tree、iloc の書き直し
  └─ IO_F4V          F4V のボックスを解析・表示
 ```
 
-- [IO_HEIF](https://github.com/yoya/IO_HEIF/wiki/Design) は、HEVC から box の木を一から組み立てて `boxTree` に入れ、`build()` で書き出します。
-  このとき mdat と iloc の item に自分で `_mdatId` と `_offsetRelative` を入れ、上の書き直しの仕組みをそのまま使います。
-  `toHEVC()` は `boxTree` と `_isobmffData`、iloc・ipma・ipco・hvcC・auxC の box のキーを直接読みます。
+IO_HEIF と IO_AVIF に共通するボックスの解析・書き出しは、IO_ISOBMFF の `parse()` と `build()` が担当します。どちらのメソッドも内部で IO_Bit を使います。
+
+[IO_HEIF](https://github.com/yoya/IO_HEIF/wiki/Design) は、このボックス処理に加えて HEVC の NAL ユニットも扱います。読み書きの経路は方向によって異なります。
+
+- `fromHEVC()` は、`IO_HEIF_HEVC` 経由で `IO_HEVC::parse()` に HEVC の解析を委ねます。IO_Bit を使うのはこの解析側です。IO_HEIF は IDR の NAL ユニットに 4 バイトの長さを付けて `mdat` に収め、パラメータセットなどから `hvcC` を作ります。組み立てたボックスは `boxTree` に格納します。`mdat` と `iloc` には `_mdatId` と `_offsetRelative` を設定するので、親クラスの `build()` で書き出す際にオフセットが更新されます。
+- `toHEVC()` は、選択したアイテムの `hvcC` からパラメータセットを取り出し、`iloc` が指すデータ領域を順番につなぎます。ここではメソッド自身が IO_Bit を使い、各 NAL ユニットの長さを `getUI32BE()` で読みます。パラメータセットと画像の NAL ユニットは、それぞれに開始コード `00 00 00 01` を付けて標準出力に書きます。
+
+[IO_HEIF の実装](https://github.com/yoya/IO_HEIF/blob/master/IO/HEIF.php) · [HEVC 入力の処理](https://github.com/yoya/IO_HEIF/blob/master/IO/HEIF/HEVC.php)
+
 - [IO_AVIF](https://github.com/yoya/IO_AVIF/wiki/Design) では、親クラスの IO_ISOBMFF が `av1C` を含む AVIF のボックスを解析します。
 - [IO_F4V](https://github.com/yoya/IO_F4V/wiki) も親クラスの解析処理を使います。`sample/f4vdump.php` で F4V のボックス構造を表示できます。
 - IO_HEIF と IO_AVIF の `sample/` は、ここの `isobmff*.php` のクラス名を替えたものです。

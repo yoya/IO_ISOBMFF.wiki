@@ -6,8 +6,10 @@ ISOBMFF のファイルは「ボックス（box）」と呼ばれる単位に分
 
 ## IO_HEIF・IO_AVIF との関係
 
-- **[IO_HEIF](https://github.com/yoya/IO_HEIF)** は、HEVC で圧縮した静止画を HEIF（HEIC）に格納したり、HEIC から HEVC ビットストリームを取り出したりするときに使います。`fromHEVC()` で HEIC のボックス構造を組み立て、`build()` でファイルに書き出します。逆に、読み込んだ HEIC から画像を選んで取り出すのが `toHEVC()` です。[IO_HEIF の Wiki](https://github.com/yoya/IO_HEIF/wiki)
-- **[IO_AVIF](https://github.com/yoya/IO_AVIF)** は、AVIF ファイルのボックス構造を読み書きするためのクラスです。画像サイズを調べたり、`av1C` に記録された AV1 のプロファイルを確認したりできます。ボックスの解析と書き出しには、親クラスの IO_ISOBMFF と同じメソッドを使います。[IO_AVIF の Wiki](https://github.com/yoya/IO_AVIF/wiki)
+IO_HEIF と IO_AVIF はどちらも IO_ISOBMFF の派生クラスです。HEIC と AVIF は画像の圧縮方式こそ異なりますが、ファイルの構造は共通しています。どちらも親クラスの `parse()` でボックスを読み込み、`build()` でボックスをバイナリに組み直します。
+
+- **[IO_HEIF](https://github.com/yoya/IO_HEIF)** では、ボックスの読み書きに加えて HEVC ビットストリームを扱えます。`fromHEVC()` は HEVC の符号列から HEIC のボックスを組み立てます。`toHEVC()` は読み込み済みの HEIC から指定した画像の符号列を取り出し、HEVC の開始コードを付けて出力します。[IO_HEIF の Wiki](https://github.com/yoya/IO_HEIF/wiki)
+- **[IO_AVIF](https://github.com/yoya/IO_AVIF)** では、画像の寸法を `ispe` から、AV1 のプロファイルを `av1C` から読み取れます。これらのボックスを解析するコードは IO_ISOBMFF にあります。[IO_AVIF の Wiki](https://github.com/yoya/IO_AVIF/wiki)
 
 ## インストール
 
@@ -55,7 +57,7 @@ Composer を使わない場合は、次のように各リポジトリを clone �
 |---|---|
 | [IO_Bit](https://github.com/yoya/IO_Bit/wiki) | バイト・ビット単位で読み書きする土台のライブラリ |
 | [IO_ICC](https://github.com/yoya/IO_ICC/wiki) | colr の ICC プロファイルを読む (依存) |
-| [IO_HEIF](https://github.com/yoya/IO_HEIF/wiki) | HEIC への格納と HEVC ビットストリームの抽出 |
+| [IO_HEIF](https://github.com/yoya/IO_HEIF/wiki) | HEIC のボックスを読み書きし、HEVC ビットストリームの格納・抽出も行う |
 | [IO_AVIF](https://github.com/yoya/IO_AVIF/wiki) | AVIF のボックス構造を読み書きするクラス |
 | [IO_F4V](https://github.com/yoya/IO_F4V/wiki) | F4V のボックス構造を調べるための派生クラス |
 | [IO_HEVC](https://github.com/yoya/IO_HEVC/wiki) | HEVC の NAL ユニットとパラメータセットの解説 |
