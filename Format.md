@@ -326,31 +326,32 @@ IO_ISOBMFF は mvhd と tkhd を QuickTime の名前のキー (`timeScale`, `dur
 
 ### track・fragment・暗号化の情報要素
 
-通常の動画 track では stbl 配下の sample table 群が、サンプルの時刻・サイズ・ファイル位置を結び付けます。これらを組み合わせて初めて各フレームのバイト範囲と再生時刻が分かります。
+動画の track では、stbl の中のサンプルテーブル (sample table) が、サンプルの時刻・大きさ・ファイル上の位置を結びます。フレームのバイト範囲と再生の時刻は、これらの表を組み合わせて求めます。
 
-| box 群 | 情報 | 役割・特別な関係 |
+| box | 名前 | 中身 |
 |---|---|---|
-| stsd | Sample Description | サンプルの codec/configuration とデータ参照を記述。sample description index は stsc / fragment defaults から参照される |
-| stts | Decoding Time to Sample | サンプル数と decode-time 増分の run-length 表。合計 decode duration を復元 |
-| ctts | Composition Time to Sample | decode 時刻と表示時刻の差分。B-frame 等で decode 順と表示順が違う場合に使う |
-| stsc | Sample to Chunk | chunk ごとのサンプル数と sample description index を指定し、stco/co64 の各位置と対応 |
-| stsz / stz2 | Sample Size | 各サンプルの byte size、または共通サイズ。サンプル境界を計算 |
-| stco / co64 | Chunk Offset | mdat 内 chunk のファイル位置。co64 は 64-bit offset |
-| stss | Sync Sample | ランダムアクセスできる sync sample の番号。省略時は全サンプルが sync と扱われる |
-| edts / elst | Edit List | movie timeline と media timeline の対応、空白区間や再生開始位置を指定 |
-| mvex / trex | Fragment defaults | fragmented movie の track ごとの default sample description / duration / size / flags |
-| moof / mfhd / traf | Movie Fragment | fragment sequence と track fragment のまとまり。mdat の音声・映像と組で使う |
-| tfhd / tfdt / trun | Fragment sample data | track/default flags、base decode time、サンプル個数・サイズ・duration・flags・data offset を与える |
-| sinf / frma / schm / schi / tenc | Protection description | 元 codec format、暗号方式 scheme、track の default encryption parameters |
-| senc / saiz / saio | Sample encryption auxiliary data | サンプルごとの IV/subsample encryption 情報と、そのサイズ・位置を記録 |
-| sidx / mfra / tfra | Random access index | segment や fragment の参照時間・位置、track fragment のランダムアクセス位置を示す |
-| udta / meta / ilst | User metadata | QuickTime/MP4 のユーザー情報やタグ形式のメタデータ。サンプル本体とは別 |
+| stsd | Sample Description | 符号化方式ごとのサンプルエントリ (sample entry) と、その復号の設定。番号 (1 から) は stsc や trex、tfhd から指される |
+| stts | Decoding Time to Sample | 「サンプルの数、1 サンプルの長さ」の組の列 (ランレングス)。足すと復号の時刻になる |
+| ctts | Composition Time to Sample | 復号の時刻と表示の時刻の差。B フレームのように復号の順と表示の順が違うときに使う |
+| stsc | Sample to Chunk | チャンクごとのサンプルの数と、使うサンプルエントリの番号 |
+| stsz / stz2 | Sample Size | サンプルごとの大きさ、または全サンプル共通の大きさ |
+| stco / co64 | Chunk Offset | チャンクのファイル上の位置。co64 は 64 ビット |
+| stss | Sync Sample | ランダムアクセスできるサンプル (キーフレーム) の番号。無ければ全サンプルがキーフレーム |
+| edts / elst | Edit List | ムービーの時間軸と、メディアの時間軸の対応。空白の区間や再生の開始位置 |
+| mvex / trex | Movie Extends | fragment を使うときの、track ごとのサンプルの既定値 |
+| moof / mfhd / traf | Movie Fragment | fragment の通し番号と、track ごとのまとまり |
+| tfhd / tfdt / trun | Track Fragment | 既定値、fragment の先頭の復号時刻、サンプルの数・大きさ・長さ・フラグ・データの位置 |
+| sinf / frma / schm / schi / tenc | Protection Scheme | 元のサンプルエントリの type、暗号の方式、track の暗号の既定値 |
+| senc / saiz / saio | Sample Auxiliary Information | サンプルごとの IV とサブサンプルの暗号範囲、その大きさと位置 |
+| sidx / mfra / tfra | Index | セグメントや fragment の時刻と位置、ランダムアクセスの位置 |
+| udta / meta / ilst | User Data | QuickTime や iTunes 形式のタグ。サンプルとは別のメタデータ |
 
-典型的な非 fragmented MP4 では、stts/ctts が時間、stsc と stsz がサンプルのまとまりと寸法、stco/co64 が位置を与えます。表の件数が一致しない場合や offset が mdat の範囲外の場合、見かけの box 木が読めても track は再生できません。fragmented MP4 では stbl の全サンプル表を事前に持たず、moof 内の trun と tfdt/tfhd の情報を fragment ごとに読む構成が使われます。
+fragment を使わない MP4 では、stts と ctts が時刻、stsc と stsz がまとまりと大きさ、stco か co64 が位置を与えます。表どうしでサンプルの数が合わないファイルや、位置が mdat の外を指すファイルは、box の木としては読めても再生できません。
+fragment を使う MP4 (fragmented MP4) は、stbl のサンプルテーブルを空にしておき、moof の中の tfhd、tfdt、trun を fragment ごとに読みます。
 
-暗号化 box は暗号方式と鍵識別情報を記述しますが、鍵そのものを格納するものではありません。uuid box や登録済み拡張 box もあるため、登録済みの type は末尾に挙げた MP4RA の登録簿で引けます。
+暗号の box が持つのは方式と鍵の ID で、鍵そのものは入りません。
 
-IO_ISOBMFF は box 木を読む一方、stbl・moof 内のサンプル表や暗号化補助情報までは解釈しません。したがって上記の関係は形式の説明であり、IO_ISOBMFF 単体で動画サンプル抽出・時刻再構成・復号を行える意味ではありません。
+IO_ISOBMFF は、stbl と moof の中のサンプルテーブルや暗号の補助情報を解釈しません。IO_ISOBMFF だけでは、サンプルの取り出し、時刻の計算、復号はできません。
 
 フレームの位置を表すサンプルテーブルは、[F4V 形式](https://github.com/yoya/IO_F4V/wiki/Format) で詳しく説明しています。
 
@@ -390,10 +391,10 @@ box の version で欄の幅が変わるものがあります。大きな ID や
 
 ## 安全 (攻撃に使われる点)
 
-- **長さ**: 長さが 8 未満の box や、親をはみ出す長さ、64 ビットの巨大な長さで、無限ループやメモリの使いすぎを起こさせます。親の終わりを超えないことを確かめます。
-- **数**: item_count、extent_count、entry_count などは中身より大きい値を入れられます。数を信じて先にメモリを取らず、残りのバイト数と比べます。
-- **位置**: iloc の位置と長さは、ファイルの外や meta 自身を指すことがあります。範囲を確かめてから読みます。
-- **入れ子と参照**: コンテナを深く入れ子にすると、再帰で読むパーサのスタックがあふれます。iref や派生画像 (grid など) の参照が輪になることもあります。
+- 長さ: 長さが 8 未満の box や、親をはみ出す長さ、64 ビットの巨大な長さで、無限ループやメモリの使いすぎを起こさせます。親の終わりを超えないことを確かめます。
+- 数: item_count、extent_count、entry_count などは中身より大きい値を入れられます。数を信じて先にメモリを取らず、残りのバイト数と比べます。
+- 位置: iloc の位置と長さは、ファイルの外や meta 自身を指すことがあります。範囲を確かめてから読みます。
+- 入れ子と参照: コンテナを深く入れ子にすると、再帰で読むパーサのスタックがあふれます。iref や派生画像 (grid など) の参照が輪になることもあります。
 - IO_ISOBMFF は、長さが 8 未満の box と、データが足りない box で例外を出します。入れ子の深さや数の上限は確かめません。
 
 ## 道具
@@ -416,9 +417,9 @@ mdhd、minf より下 (stbl など)、udta、uuid の中身は解釈せず、書
 
 ## iloc のオフセット 0 はファイル先頭とは限らない
 
-`idat_grid.heic` は同じ `iloc` version 1 に construction_method 0 と 1 を持つ。ローカル参照で method 0 ならファイル先頭、method 1 なら対応する `idat` のデータ部先頭が起点になる。そこへ `base_offset` と `extent_offset` を足し、`extent_length` バイト取り出す。`idat` の box ヘッダを含めると、同じ数値でも別のバイトを拾ってしまう。
+`idat_grid.heic` は、1 つの `iloc` (version 1) に construction_method 0 と 1 の item を持ちます。data_reference_index が 0 (このファイル) のとき、method 0 はファイルの先頭、method 1 は同じ meta の `idat` の中身 (ヘッダの直後) の先頭が起点です。そこに `base_offset` と `extent_offset` を足した位置から、`extent_length` バイトを取り出します。`idat` の box ヘッダから数えると、同じ数値で別のバイトを拾います。
 
-たとえば `idat` のデータ部がファイル位置 200、base が 4、extent の相対位置が 0 なら先頭は 204。extent_offset が 0 のときも、基準アドレスまで 0 になるわけではない。
+たとえば `idat` の中身がファイルの 200 バイト目から始まり、base_offset が 4、extent_offset が 0 なら、データは 204 バイト目からです。extent_offset が 0 でも、起点が 0 になるわけではありません。
 
 ```mermaid
 flowchart TD
