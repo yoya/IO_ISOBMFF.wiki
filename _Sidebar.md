@@ -3,7 +3,7 @@
 - [[ホーム|Home]]
 - [[ISOBMFF 形式|Format]]
 - [[設計|Design]]
-- [[利用方|Usage]]
+- [[使い方|Usage]]
 - [[機能|API]]
 - [[サンプル一覧|Samples]]
 

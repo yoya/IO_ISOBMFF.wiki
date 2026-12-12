@@ -131,16 +131,16 @@ base_offset を使う item の extent_offset には、そこから新しい base
 
 ```
 IO_ISOBMFF          box の parse / build / dump / tree、iloc の書き直し
- ├─ IO_HEIF         fromHEVC(), toHEVC(), getHEVCBuildInfo() を足す (IO_HEVC を使う)
- ├─ IO_AVIF         何も足さない
- └─ IO_F4V          何も足さない
+ ├─ IO_HEIF         HEVC ビットストリームの格納・抽出
+ ├─ IO_AVIF         AVIF のボックスを解析・編集
+ └─ IO_F4V          F4V のボックスを解析・表示
 ```
 
 - [IO_HEIF](https://github.com/yoya/IO_HEIF/wiki/Design) は、HEVC から box の木を一から組み立てて `boxTree` に入れ、`build()` で書き出します。
   このとき mdat と iloc の item に自分で `_mdatId` と `_offsetRelative` を入れ、上の書き直しの仕組みをそのまま使います。
   `toHEVC()` は `boxTree` と `_isobmffData`、iloc・ipma・ipco・hvcC・auxC の box のキーを直接読みます。
-- [IO_AVIF](https://github.com/yoya/IO_AVIF/wiki/Design) は空のクラスです。av1C などの AVIF の box も、このクラスが扱います。
-- [IO_F4V](https://github.com/yoya/IO_F4V/wiki) も空のクラスです。F4V 向けの `sample/f4vdump.php` が入っています。
+- [IO_AVIF](https://github.com/yoya/IO_AVIF/wiki/Design) では、親クラスの IO_ISOBMFF が `av1C` を含む AVIF のボックスを解析します。
+- [IO_F4V](https://github.com/yoya/IO_F4V/wiki) も親クラスの解析処理を使います。`sample/f4vdump.php` で F4V のボックス構造を表示できます。
 - IO_HEIF と IO_AVIF の `sample/` は、ここの `isobmff*.php` のクラス名を替えたものです。
 
 box の配列のキーやプロパティの名前を変えると、これらが壊れます。
