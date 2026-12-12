@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 400" width="820" height="400" font-family="sans-serif" font-size="12">
+  <rect width="820" height="400" fill="#fff"/>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c33"/></marker></defs>
+  <text x="20" y="26" font-size="15" font-weight="bold" fill="#222">fragmented MP4 の並びとデータの位置</text>
+  <text x="20" y="48" fill="#666" font-size="11">サンプルの位置・大きさ・長さを、moof ごとの tfhd と trun に分けて持つ</text>
+  <g stroke="#333">
+    <rect x="20" y="70" width="70" height="200" fill="#cfe3ff"/>
+    <rect x="90" y="70" width="230" height="200" fill="#ffe2b8"/>
+    <rect x="320" y="70" width="230" height="200" fill="#eadcff"/>
+    <rect x="550" y="70" width="140" height="200" fill="#d6f0d0"/>
+    <rect x="690" y="70" width="110" height="200" fill="#eadcff" stroke-dasharray="4 3"/>
+  </g>
+  <g font-family="monospace" fill="#222">
+    <text x="35" y="92">ftyp</text>
+    <text x="100" y="92">moov</text>
+    <text x="115" y="114">mvhd</text>
+    <text x="115" y="136">trak</text>
+    <text x="115" y="158">mvex</text>
+    <text x="130" y="180">mehd</text>
+    <text x="130" y="202">trex (既定値)</text>
+    <text x="330" y="92">moof</text>
+    <text x="345" y="114">mfhd (通し番号)</text>
+    <text x="345" y="136">traf</text>
+    <text x="360" y="158">tfhd</text>
+    <text x="360" y="180">tfdt</text>
+    <text x="360" y="202">trun</text>
+    <text x="560" y="92">mdat</text>
+    <text x="700" y="92">moof ...</text>
+  </g>
+  <g fill="#222" font-size="11">
+    <text x="410" y="158">既定値の上書き</text>
+    <text x="410" y="180">先頭の復号時刻</text>
+    <text x="410" y="202">数・大きさ・長さ</text>
+  </g>
+  <g stroke="#333" fill="#fff">
+    <rect x="565" y="112" width="110" height="26"/><rect x="565" y="138" width="110" height="26"/><rect x="565" y="164" width="110" height="26"/>
+  </g>
+  <g font-size="11" fill="#222" text-anchor="middle"><text x="620" y="130">サンプル 1</text><text x="620" y="156">サンプル 2</text><text x="620" y="182">サンプル 3</text></g>
+  <line x1="320" y1="290" x2="320" y2="272" stroke="#c33" stroke-width="1.5"/>
+  <line x1="320" y1="290" x2="565" y2="290" stroke="#c33" stroke-width="1.5"/>
+  <line x1="565" y1="290" x2="565" y2="140" stroke="#c33" stroke-width="1.5" marker-end="url(#a)" stroke-dasharray="5 3"/>
+  <text x="330" y="308" fill="#c33">base_data_offset + trun の data_offset</text>
+  <line x1="200" y1="270" x2="200" y2="330" stroke="#888"/>
+  <line x1="200" y1="330" x2="400" y2="330" stroke="#888"/>
+  <line x1="400" y1="330" x2="400" y2="212" stroke="#888" marker-end="url(#a)"/>
+  <text x="30" y="352" fill="#333">trex → tfhd → trun の順に、後のものが既定値を上書きする (sample_description_index、長さ、大きさ、フラグ)</text>
+  <text x="30" y="376" fill="#666" font-size="11">tfhd の flags 0x000001 で base_data_offset を明示する。省くと最初の traf は moof の先頭、続く traf は前のデータの終わり。0x020000 なら常に moof の先頭</text>
+</svg>

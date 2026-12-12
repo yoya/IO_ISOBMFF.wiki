@@ -49,7 +49,7 @@ Composer を使わない場合は、次のように各リポジトリを clone �
 | [使い方](https://github.com/yoya/IO_ISOBMFF/wiki/Usage) | ファイルの読み込み、ボックスの検索、アイテムの抽出、編集後の書き出しをコード例で説明 |
 | [機能](https://github.com/yoya/IO_ISOBMFF/wiki/API) | 公開メソッドとプロパティの一覧 |
 | [サンプル一覧](https://github.com/yoya/IO_ISOBMFF/wiki/Samples) | `sample/` のスクリプトの使い方と出力例 |
-| [ISOBMFF 形式](https://github.com/yoya/IO_ISOBMFF/wiki/Format) | ISOBMFF の構造の解説 (入門から実務まで、図付き) |
+| [ISOBMFF 形式](https://github.com/yoya/IO_ISOBMFF/wiki/Format) | ISOBMFF の構造の解説 (入門から実務まで。box の type の全一覧、特別な値、実装による違い、図付き) |
 
 # 関連ライブラリ
 

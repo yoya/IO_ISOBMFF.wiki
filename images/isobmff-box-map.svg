@@ -1,0 +1,158 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 426" width="900" height="426" font-family="sans-serif" font-size="12">
+  <rect width="900" height="426" fill="#fff"/>
+  <text x="20" y="26" font-size="15" font-weight="bold" fill="#222">ISO/IEC 14496-12 の box の分類 (MP4RA に ISO として登録された 135 種)</text>
+  <text x="20" y="48" fill="#666" font-size="11">分類はこのページでの目安。太字は IO_ISOBMFF が中身を解釈するか、子の box を読む type</text>
+  <rect x="20" y="70" width="280" height="106" rx="6" fill="#cfe3ff" stroke="#999"/>
+  <text x="30" y="88" font-weight="bold" fill="#222">ファイルの最上位と型 (12)</text>
+  <text x="30" y="108" font-family="monospace" fill="#222" font-weight="bold" xml:space="preserve">ftyp</text>
+  <text x="74" y="108" font-family="monospace" fill="#222" xml:space="preserve">styp</text>
+  <text x="118" y="108" font-family="monospace" fill="#222" xml:space="preserve">etyp</text>
+  <text x="162" y="108" font-family="monospace" fill="#222" xml:space="preserve">otyp</text>
+  <text x="206" y="108" font-family="monospace" fill="#222" xml:space="preserve">tyco</text>
+  <text x="250" y="108" font-family="monospace" fill="#222" xml:space="preserve">free</text>
+  <text x="30" y="126" font-family="monospace" fill="#222" xml:space="preserve">skip</text>
+  <text x="74" y="126" font-family="monospace" fill="#222" xml:space="preserve">mdat</text>
+  <text x="118" y="126" font-family="monospace" fill="#222" xml:space="preserve">imda</text>
+  <text x="162" y="126" font-family="monospace" fill="#222" xml:space="preserve">uuid</text>
+  <text x="206" y="126" font-family="monospace" fill="#222" xml:space="preserve">pdin</text>
+  <text x="250" y="126" font-family="monospace" fill="#222" xml:space="preserve">prft</text>
+  <rect x="310" y="70" width="280" height="106" rx="6" fill="#ffe2b8" stroke="#999"/>
+  <text x="320" y="88" font-weight="bold" fill="#222">ムービーと track (22)</text>
+  <text x="320" y="108" font-family="monospace" fill="#222" font-weight="bold" xml:space="preserve">moov</text>
+  <text x="364" y="108" font-family="monospace" fill="#222" font-weight="bold" xml:space="preserve">mvhd</text>
+  <text x="408" y="108" font-family="monospace" fill="#222" font-weight="bold" xml:space="preserve">trak</text>
+  <text x="452" y="108" font-family="monospace" fill="#222" font-weight="bold" xml:space="preserve">tkhd</text>
+  <text x="496" y="108" font-family="monospace" fill="#222" xml:space="preserve">tref</text>
+  <text x="540" y="108" font-family="monospace" fill="#222" xml:space="preserve">trgr</text>
+  <text x="320" y="126" font-family="monospace" fill="#222" xml:space="preserve">ttyp</text>
+  <text x="364" y="126" font-family="monospace" fill="#222" xml:space="preserve">edts</text>
+  <text x="408" y="126" font-family="monospace" fill="#222" xml:space="preserve">elst</text>
+  <text x="452" y="126" font-family="monospace" fill="#222" font-weight="bold" xml:space="preserve">mdia</text>
+  <text x="496" y="126" font-family="monospace" fill="#222" xml:space="preserve">mdhd</text>
+  <text x="540" y="126" font-family="monospace" fill="#222" font-weight="bold" xml:space="preserve">hdlr</text>
+  <text x="320" y="144" font-family="monospace" fill="#222" xml:space="preserve">minf</text>
+  <text x="364" y="144" font-family="monospace" fill="#222" xml:space="preserve">vmhd</text>
+  <text x="408" y="144" font-family="monospace" fill="#222" xml:space="preserve">smhd</text>
+  <text x="452" y="144" font-family="monospace" fill="#222" xml:space="preserve">hmhd</text>
+  <text x="496" y="144" font-family="monospace" fill="#222" xml:space="preserve">nmhd</text>
+  <text x="540" y="144" font-family="monospace" fill="#222" xml:space="preserve">sthd</text>
+  <text x="320" y="162" font-family="monospace" fill="#222" xml:space="preserve">vvhd</text>
+  <text x="364" y="162" font-family="monospace" fill="#222" font-weight="bold" xml:space="preserve">dinf</text>
+  <text x="408" y="162" font-family="monospace" fill="#222" font-weight="bold" xml:space="preserve">dref</text>
+  <text x="452" y="162" font-family="monospace" fill="#222" xml:space="preserve">udta</text>
+  <rect x="600" y="70" width="280" height="106" rx="6" fill="#d6f0d0" stroke="#999"/>
+  <text x="610" y="88" font-weight="bold" fill="#222">サンプルテーブル (21)</text>
+  <text x="610" y="108" font-family="monospace" fill="#222" xml:space="preserve">stbl</text>
+  <text x="654" y="108" font-family="monospace" fill="#222" xml:space="preserve">stsd</text>
+  <text x="698" y="108" font-family="monospace" fill="#222" xml:space="preserve">stts</text>
+  <text x="742" y="108" font-family="monospace" fill="#222" xml:space="preserve">ctts</text>
+  <text x="786" y="108" font-family="monospace" fill="#222" xml:space="preserve">cslg</text>
+  <text x="830" y="108" font-family="monospace" fill="#222" xml:space="preserve">stsc</text>
+  <text x="610" y="126" font-family="monospace" fill="#222" xml:space="preserve">stsz</text>
+  <text x="654" y="126" font-family="monospace" fill="#222" xml:space="preserve">stz2</text>
+  <text x="698" y="126" font-family="monospace" fill="#222" xml:space="preserve">stco</text>
+  <text x="742" y="126" font-family="monospace" fill="#222" xml:space="preserve">co64</text>
+  <text x="786" y="126" font-family="monospace" fill="#222" xml:space="preserve">stss</text>
+  <text x="830" y="126" font-family="monospace" fill="#222" xml:space="preserve">stsh</text>
+  <text x="610" y="144" font-family="monospace" fill="#222" xml:space="preserve">stdp</text>
+  <text x="654" y="144" font-family="monospace" fill="#222" xml:space="preserve">sdtp</text>
+  <text x="698" y="144" font-family="monospace" fill="#222" xml:space="preserve">padb</text>
+  <text x="742" y="144" font-family="monospace" fill="#222" xml:space="preserve">sbgp</text>
+  <text x="786" y="144" font-family="monospace" fill="#222" xml:space="preserve">sgpd</text>
+  <text x="830" y="144" font-family="monospace" fill="#222" xml:space="preserve">csgp</text>
+  <text x="610" y="162" font-family="monospace" fill="#222" xml:space="preserve">subs</text>
+  <text x="654" y="162" font-family="monospace" fill="#222" xml:space="preserve">saiz</text>
+  <text x="698" y="162" font-family="monospace" fill="#222" xml:space="preserve">saio</text>
+  <rect x="20" y="188" width="280" height="88" rx="6" fill="#eadcff" stroke="#999"/>
+  <text x="30" y="206" font-weight="bold" fill="#222">ムービーフラグメント (14)</text>
+  <text x="30" y="226" font-family="monospace" fill="#222" xml:space="preserve">mvex</text>
+  <text x="74" y="226" font-family="monospace" fill="#222" xml:space="preserve">mehd</text>
+  <text x="118" y="226" font-family="monospace" fill="#222" xml:space="preserve">trex</text>
+  <text x="162" y="226" font-family="monospace" fill="#222" xml:space="preserve">trep</text>
+  <text x="206" y="226" font-family="monospace" fill="#222" xml:space="preserve">leva</text>
+  <text x="250" y="226" font-family="monospace" fill="#222" xml:space="preserve">moof</text>
+  <text x="30" y="244" font-family="monospace" fill="#222" xml:space="preserve">mfhd</text>
+  <text x="74" y="244" font-family="monospace" fill="#222" xml:space="preserve">traf</text>
+  <text x="118" y="244" font-family="monospace" fill="#222" xml:space="preserve">tfhd</text>
+  <text x="162" y="244" font-family="monospace" fill="#222" xml:space="preserve">tfdt</text>
+  <text x="206" y="244" font-family="monospace" fill="#222" xml:space="preserve">trun</text>
+  <text x="250" y="244" font-family="monospace" fill="#222" xml:space="preserve">mfra</text>
+  <text x="30" y="262" font-family="monospace" fill="#222" xml:space="preserve">tfra</text>
+  <text x="74" y="262" font-family="monospace" fill="#222" xml:space="preserve">mfro</text>
+  <rect x="310" y="188" width="280" height="88" rx="6" fill="#fde0e0" stroke="#999"/>
+  <text x="320" y="206" font-weight="bold" fill="#222">セグメントとファイル配信 (13)</text>
+  <text x="320" y="226" font-family="monospace" fill="#222" xml:space="preserve">sidx</text>
+  <text x="364" y="226" font-family="monospace" fill="#222" xml:space="preserve">ssix</text>
+  <text x="408" y="226" font-family="monospace" fill="#222" xml:space="preserve">fiin</text>
+  <text x="452" y="226" font-family="monospace" fill="#222" xml:space="preserve">paen</text>
+  <text x="496" y="226" font-family="monospace" fill="#222" xml:space="preserve">fpar</text>
+  <text x="540" y="226" font-family="monospace" fill="#222" xml:space="preserve">fecr</text>
+  <text x="320" y="244" font-family="monospace" fill="#222" xml:space="preserve">fire</text>
+  <text x="364" y="244" font-family="monospace" fill="#222" xml:space="preserve">feci</text>
+  <text x="408" y="244" font-family="monospace" fill="#222" xml:space="preserve">fdel</text>
+  <text x="452" y="244" font-family="monospace" fill="#222" xml:space="preserve">segr</text>
+  <text x="496" y="244" font-family="monospace" fill="#222" xml:space="preserve">gitn</text>
+  <text x="540" y="244" font-family="monospace" fill="#222" xml:space="preserve">srpp</text>
+  <text x="320" y="262" font-family="monospace" fill="#222" xml:space="preserve">sdp </text>
+  <rect x="600" y="188" width="280" height="88" rx="6" fill="#fff3b0" stroke="#999"/>
+  <text x="610" y="206" font-weight="bold" fill="#222">item (meta の中) (16)</text>
+  <text x="610" y="226" font-family="monospace" fill="#222" font-weight="bold" xml:space="preserve">meta</text>
+  <text x="654" y="226" font-family="monospace" fill="#222" font-weight="bold" xml:space="preserve">iinf</text>
+  <text x="698" y="226" font-family="monospace" fill="#222" font-weight="bold" xml:space="preserve">infe</text>
+  <text x="742" y="226" font-family="monospace" fill="#222" font-weight="bold" xml:space="preserve">iloc</text>
+  <text x="786" y="226" font-family="monospace" fill="#222" xml:space="preserve">idat</text>
+  <text x="830" y="226" font-family="monospace" fill="#222" font-weight="bold" xml:space="preserve">iref</text>
+  <text x="610" y="244" font-family="monospace" fill="#222" font-weight="bold" xml:space="preserve">pitm</text>
+  <text x="654" y="244" font-family="monospace" fill="#222" xml:space="preserve">ipro</text>
+  <text x="698" y="244" font-family="monospace" fill="#222" font-weight="bold" xml:space="preserve">iprp</text>
+  <text x="742" y="244" font-family="monospace" fill="#222" font-weight="bold" xml:space="preserve">ipco</text>
+  <text x="786" y="244" font-family="monospace" fill="#222" font-weight="bold" xml:space="preserve">ipma</text>
+  <text x="830" y="244" font-family="monospace" fill="#222" xml:space="preserve">grpl</text>
+  <text x="610" y="262" font-family="monospace" fill="#222" xml:space="preserve">xml </text>
+  <text x="654" y="262" font-family="monospace" fill="#222" xml:space="preserve">bxml</text>
+  <text x="698" y="262" font-family="monospace" fill="#222" xml:space="preserve">meco</text>
+  <text x="742" y="262" font-family="monospace" fill="#222" xml:space="preserve">mere</text>
+  <rect x="20" y="288" width="280" height="106" rx="6" fill="#e0f0f4" stroke="#999"/>
+  <text x="30" y="306" font-weight="bold" fill="#222">保護と制限 (7)</text>
+  <text x="30" y="326" font-family="monospace" fill="#222" xml:space="preserve">sinf</text>
+  <text x="74" y="326" font-family="monospace" fill="#222" xml:space="preserve">frma</text>
+  <text x="118" y="326" font-family="monospace" fill="#222" xml:space="preserve">schm</text>
+  <text x="162" y="326" font-family="monospace" fill="#222" xml:space="preserve">schi</text>
+  <text x="206" y="326" font-family="monospace" fill="#222" xml:space="preserve">rinf</text>
+  <text x="250" y="326" font-family="monospace" fill="#222" xml:space="preserve">ipmc</text>
+  <text x="30" y="344" font-family="monospace" fill="#222" xml:space="preserve">imif</text>
+  <rect x="310" y="288" width="280" height="106" rx="6" fill="#eeeeee" stroke="#999"/>
+  <text x="320" y="306" font-weight="bold" fill="#222">その他 (22)</text>
+  <text x="320" y="326" font-family="monospace" fill="#222" xml:space="preserve">cinf</text>
+  <text x="364" y="326" font-family="monospace" fill="#222" xml:space="preserve">strd</text>
+  <text x="408" y="326" font-family="monospace" fill="#222" xml:space="preserve">stri</text>
+  <text x="452" y="326" font-family="monospace" fill="#222" xml:space="preserve">stsg</text>
+  <text x="496" y="326" font-family="monospace" fill="#222" xml:space="preserve">stvi</text>
+  <text x="540" y="326" font-family="monospace" fill="#222" xml:space="preserve">spki</text>
+  <text x="320" y="344" font-family="monospace" fill="#222" xml:space="preserve">assp</text>
+  <text x="364" y="344" font-family="monospace" fill="#222" xml:space="preserve">elng</text>
+  <text x="408" y="344" font-family="monospace" fill="#222" xml:space="preserve">labl</text>
+  <text x="452" y="344" font-family="monospace" fill="#222" xml:space="preserve">rsot</text>
+  <text x="496" y="344" font-family="monospace" fill="#222" xml:space="preserve">ssrt</text>
+  <text x="540" y="344" font-family="monospace" fill="#222" xml:space="preserve">aedb</text>
+  <text x="320" y="362" font-family="monospace" fill="#222" xml:space="preserve">aelm</text>
+  <text x="364" y="362" font-family="monospace" fill="#222" xml:space="preserve">aepp</text>
+  <text x="408" y="362" font-family="monospace" fill="#222" xml:space="preserve">aepr</text>
+  <text x="452" y="362" font-family="monospace" fill="#222" xml:space="preserve">aesb</text>
+  <text x="496" y="362" font-family="monospace" fill="#222" xml:space="preserve">aesd</text>
+  <text x="540" y="362" font-family="monospace" fill="#222" xml:space="preserve">ardi</text>
+  <text x="320" y="380" font-family="monospace" fill="#222" xml:space="preserve">!mov</text>
+  <text x="364" y="380" font-family="monospace" fill="#222" xml:space="preserve">!mof</text>
+  <text x="408" y="380" font-family="monospace" fill="#222" xml:space="preserve">!six</text>
+  <text x="452" y="380" font-family="monospace" fill="#222" xml:space="preserve">!ssx</text>
+  <rect x="600" y="288" width="280" height="106" rx="6" fill="#f4f4f4" stroke="#999"/>
+  <text x="610" y="306" font-weight="bold" fill="#222">予約 (QuickTime の名前) (8)</text>
+  <text x="610" y="326" font-family="monospace" fill="#222" xml:space="preserve">clip</text>
+  <text x="654" y="326" font-family="monospace" fill="#222" xml:space="preserve">crgn</text>
+  <text x="698" y="326" font-family="monospace" fill="#222" xml:space="preserve">ctab</text>
+  <text x="742" y="326" font-family="monospace" fill="#222" xml:space="preserve">imap</text>
+  <text x="786" y="326" font-family="monospace" fill="#222" xml:space="preserve">kmat</text>
+  <text x="830" y="326" font-family="monospace" fill="#222" xml:space="preserve">load</text>
+  <text x="610" y="344" font-family="monospace" fill="#222" xml:space="preserve">matt</text>
+  <text x="654" y="344" font-family="monospace" fill="#222" xml:space="preserve">pnot</text>
+</svg>
