@@ -11,7 +11,7 @@
 | `isobmffdump.php` | `-f <file> [-t] [-h] [-r] [-d]` | box の木のダンプ。`-t` type だけ、`-h` 16 進ダンプ付き、`-r` 食い違いを例外に、`-d` デバッグ。`-f -` で標準入力 |
 | `isobmfftree.php` | `-f <file>` | property と item の一覧 (`tree()`)。`-f -` で標準入力 |
 | `isobmffitems.php` | `-f <file> [-i <itemID>] [-t] [-h] [-r] [-d]` | item に関わる box (infe, pitm, iref の子) のダンプ。`-i` で item を指定、`-t` で一覧 |
-| `isobmffprops.php` | `-f <file> [-t] [-h] [-r] [-d]` | ipco の property のダンプ。`-t` で番号つきの一覧 |
+| `isobmffprops.php` | `-f <file> [-i <index>] [-t] [-h] [-r] [-d]` | ipco の property のダンプ。`-i` で番号 (1 から) を指定、`-t` で番号つきの一覧 |
 | `isobmffrebuild.php` | `-f <file>` | parse して、そのまま build する |
 | `isobmffdelbox.php` | `-f <file> -t <type>[,<type>...] [-d]` | 指定した type の box を消して build する |
 | `isobmffaddiccp.php` | `-f <file> -p <icc> [-d]` | ICC プロファイルを足して build する |
@@ -125,7 +125,7 @@ av1C  index:3
 pixi  index:4
 ```
 
-isobmffprops.php は `-i` も受け付けますが、今は指定すると何も表示しません ([[設計|Design]] の「既知の制限」)。
+isobmffprops.php に `-i <番号>` を付けると、その番号の property だけを出します。無い番号なら `No property at index <番号>` を標準エラーに出し、終了コード 1 で終わります。
 
 ## isobmffrebuild.php / isobmffdelbox.php / isobmffaddiccp.php
 

@@ -38,7 +38,8 @@
 |---|---|
 | `removeBoxByType($removeTypeList)` | `$removeTypeList` (type の配列) の box を木全体から消す。ipco の property を消したときは、ipma の結びつきを消し、残りの番号を詰める |
 | `removeItemByID($itemIDs)` | 最上位の meta から `$itemIDs` (item ID の配列) の item を消す。infe、iloc と ipma の項目、その item から出る iref の参照 (thmb, cdsc, dimg, auxl) を消し、データ (mdat, idat) は残す。知らない item ID、主画像 (pitm)、残る item から参照される item (grid のタイルなど)、解釈しない種類の iref の参照、grpl があるときは、何も変えずに例外 |
-| `appendICCProfile($iccpData)` | ipco の最後に colr (`subtype` が `prof`) を足し、ipma の全 item に essential で結びつける |
+| `appendICCProfile($iccpData)` | ipco の最後に colr (`subtype` が `prof`) を足し、ipma の全 item に essential で結びつける。足した番号が 128 以上なら ipma の property 番号を 15 ビットに広げる。32767 を超えるときや、1 item の関連付けが 255 件を超えるときは例外 |
+| `invalidateBoxCaches()` | 探すための表と `propTree` / `itemTree` を消す。`boxTree` を直接書き換えたあとに呼ぶ (`parse()` と上の編集メソッドは自分で呼ぶ) |
 | `applyFunctionToBoxTree(&$boxTree, $callback, &$userdata)` | 木の全 box について `$callback($box, $userdata)` を呼ぶ (親から子の順)。参照で受け取れば書き換えられる |
 | `applyFunctionToBoxTree2(&$boxTree, $callback)` | 全 box の組について `$callback($box1, $box2)` を呼ぶ (iloc と mdat の対応づけに使う) |
 
@@ -49,7 +50,7 @@
 | `parseBoxList($bit, $length, $parentType, $opts)` / `parseBox($bit, $parentType, $opts, $parentEnd = null)` | box の列 / box を 1 つ読む |
 | `buildBoxList($bit, $boxList, $parentType, $opts)` / `buildBox($bit, $box, $parentType, $opts)` | box の列 / box を 1 つ書く |
 | `analyzeProps($boxList)` / `analyzeItems($boxList)` | `propTree` / `itemTree` を作る (引数は使わず、`boxTree` を見る) |
-| `cacheItemBoxesByItemID()` / `cachePropBoxByPropIndex()` | 探すための表を作る (2 回目からは何もしない) |
+| `cacheItemBoxesByItemID()` / `cachePropBoxByPropIndex()` | 探すための表を作る (表があれば何もしない。`invalidateBoxCaches()` で消える) |
 | `printfBox($box, $format)` | `name:%d` の形の書式で box の値を表示する (`%h` はバイト列の 16 進) |
 | `printTableRecursive($indentSpace, $table)` | 配列をキーと値で表示する |
 | `IO_ISOBMFF::hexDump($data, $offset, $length, $maxLength)` / `mdatHexDump()` / `idatHexDump()` | `tree()` の先頭バイトの表示 |

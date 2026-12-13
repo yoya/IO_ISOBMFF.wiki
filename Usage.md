@@ -98,7 +98,7 @@ foreach ($out->getPropBoxesByItemID(1) as $box) {
 meta が伸びて mdat が後ろに動きますが、build が iloc のオフセットを書き直すので、画像はそのまま読めます。
 
 - `applyFunctionToBoxTree()` のコールバックは、box を参照 (`&$box`) で受け取ると書き換えられます。3 番目の引数も参照で渡すので、変数にしてから渡します。
-- 編集したあとの `getPropBoxesByItemID()` などは古い内容を返します。調べ直すときは、上のように書き出したものを parse し直します。
+- `removeBoxByType()`, `removeItemByID()`, `appendICCProfile()` は、`getPropBoxesByItemID()` などの表を消すので、編集したあとも同じインスタンスで調べ直せます。`applyFunctionToBoxTree()` などで `boxTree` を直接書き換えたときは、`invalidateBoxCaches()` を呼んでから調べます。
 
 ## 書き戻しの確認
 

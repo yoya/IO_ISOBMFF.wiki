@@ -75,7 +75,7 @@ box の version による欄の幅の違い (iloc v2、iinf v1、infe v3、iref 
 
 1. `buildBoxList()` が `buildBox()` を順に呼びます。`buildBox()` は長さの欄を仮に書いてから中身を書き、最後に長さを書き戻します。
 2. 作り直すのは、上の表の box (mvhd, tkhd, auxC を除く) と、子を持つ box です。値を書き換えれば、その値で書かれます。
-   それ以外 (mvhd, tkhd, auxC, idat, free, 知らない box) は、`_offset` と `_length` を使って `_isobmffData` から中身を写します。
+   それ以外 (mvhd, tkhd, auxC, idat, free, 知らない box) は、`data` (ヘッダを除くバイト列) があればそれを書き、無ければ `_offset` と `_length` を使って `_isobmffData` から中身を写します。どちらも無い box は例外になります。
 3. 個数の欄 (iinf の count、ipma の entryCount、associationCount、iloc の itemCount など) は、配列の要素数から書きます。
 4. 全体を書いたあと、iloc のオフセットの欄を、mdat の新しい位置に合わせて書き直します。
 
@@ -169,7 +169,7 @@ box の配列のキーやプロパティの名前を変えると、これらが�
 - 例外になるもの: box の長さが 8 未満、64 ビットの長さが 16 未満、データが足りない、mvhd・tkhd の version が 0, 1 以外、dref の entryCount と子の数の食い違い、hdlr の名前に NUL が無い。
   `parseBoxList()` は例外を通す前に `ERROR type:<type>` を標準エラーに出すので、どの box の中で起きたかが分かります。
 - `restrict` が無いときの食い違い (上の「オプション」) は、メッセージを標準エラーに出して続けます。
-- build で、`boxList` を持つ box の type が上の 10 種類以外だと例外になります。iloc と結びつかない mdat では `ERROR mdat no _mdatId` を標準エラーに出し、中身はそのまま書きます。
+- build で、`boxList` を持つ box の type が上の 10 種類以外のとき、ipma の property 番号が欄 (7 または 15 ビット) に収まらないときや関連付けが 255 件を超えるとき、元の位置も `data` も無い box があるときは例外になります。iloc と結びつかない mdat は、何も出さずに中身をそのまま書きます。
 
 ## ダンプ
 
@@ -180,12 +180,11 @@ box の配列のキーやプロパティの名前を変えると、これらが�
 
 - `removeBoxByType()` が直すのは ipma の property の番号だけ。infe を消しても iloc や iref の item は残る (item ごと消すには `removeItemByID()` を使う)。ipco そのものを消しても ipma は残る。
 - `removeItemByID()` は item のデータ (mdat, idat の中身) を残すので、ファイルは小さくならない。扱うのは最上位の meta だけで、grpl があるときや、解釈しない種類の iref の参照があるときは例外になる。
-- `appendICCProfile()` は、すでに colr (prof) がある item にも、もう 1 つ足す。ipma の flags の bit 0 が 0 だと property 番号は 7 ビットで書かれるので、128 番目以降の property を指せない。
-- `getItemBoxesByItemID()`, `getPropBoxesByItemID()`, `getPropBoxesByPropIndex()` の表と、`propTree` / `itemTree` は最初に作ったまま。`removeBoxByType()`, `removeItemByID()`, `appendICCProfile()` のあとは古い内容を返すので、書き出したものを parse し直して使う。
+- `appendICCProfile()` は、すでに colr (prof) がある item にも、もう 1 つ足す。足した property が 128 番目以降なら、ipma の flags の bit 0 を立てて property 番号を 15 ビットに広げる。32767 番を超える場合や、1 item の関連付けが 255 件を超える場合は例外になる。
+- `getItemBoxesByItemID()`, `getPropBoxesByItemID()`, `getPropBoxesByPropIndex()` の表と、`propTree` / `itemTree` は、`parse()`, `removeBoxByType()`, `removeItemByID()`, `appendICCProfile()` が消し、次に使うときに作り直される。`boxTree` を直接書き換えたときは `invalidateBoxCaches()` を呼ぶ。消した `propTree` / `itemTree` は `analyze()` か `tree()` で作り直す。
 - ipco と ipma がそれぞれ 1 つでないと、`getPropBoxesByItemID()` などは例外になる。
 - hdlr の名前が NUL で終わっていないファイルは、`restrict` に関係なく読めない。
-- build で作り直さない box (mvhd, tkhd, auxC, 知らない box) は、値を書き換えても反映されない。`_offset` の無いこの種類の box を足すと、元のデータの一部が中身として書かれてしまう。
+- build で作り直さない box (mvhd, tkhd, auxC, 知らない box) は、個々の値を書き換えても反映されない。`data` にヘッダを除くバイト列を入れれば、それを書く。元の位置 (`_offset`, `_length`) も `data` も無いと例外になる。
 - a1op, a1lx, clli, mdcv などの property や、minf より下の box は解釈しない (build では元のバイト列を写す)。
-- `tree()` は av1C の中身を出さない。grid の item は idat の先頭から読む (grid が idat の最初の item のときだけ正しい)。
-- `isobmffprops.php -i <番号>` は何も表示しない。`isobmffitems.php -t` は version 0, 1 の infe で警告が出る。
+- `tree()` は av1C の中身を出さない。
 - `getTypeDescription()` などをグローバル関数として定義しているので、同じ名前の関数を定義する他のライブラリと一緒には読めない。
