@@ -707,7 +707,7 @@ box の version で欄の幅が変わるものがあります。大きな ID や
 | ffmpeg (movenc.c) | mdat の直前に 8 バイトの `free` (MOV では `wide`) を書く。mdat が 4 GiB を超えたら、ここを 64 ビットの size のヘッダに使う |
 | ffmpeg | ファイルの判定では、先頭の type が `ediw` のものも MOV の候補にする (ソースのコメントでは XDCAM のファイル) |
 | libheif 1.23.7 | 入れ子は 20 段まで。item は 1000 個まで、1 つの item の extent は 32 個まで、子の box は 100 個までが既定の上限 |
-| IO_ISOBMFF | 入れ子の深さや数の上限は確かめない。iref の中の `iloc` の参照は、iref の version によらず 16 ビットの ID で読む |
+| IO_ISOBMFF | 入れ子の深さや数の上限は確かめない |
 
 レベル 2 の `tiny.mp4` で ftyp と mdat の間にある 8 バイトの `free` は、ffmpeg の書いたこの空きです。
 
